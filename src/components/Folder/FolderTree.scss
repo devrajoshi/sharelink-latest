@@ -1,0 +1,19 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.folder-tree {
+  width: 100%;
+}
+
+.empty-folders {
+  padding: $spacing-lg;
+  text-align: center;
+  background-color: $bg-secondary;
+  border-radius: $border-radius-md;
+  border: 2px dashed $border-color;
+}
+
+.empty-text {
+  color: $text-secondary;
+  font-style: italic;
+}

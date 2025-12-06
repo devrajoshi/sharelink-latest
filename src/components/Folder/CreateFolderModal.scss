@@ -1,0 +1,112 @@
+@use '../../styles/variables' as vars;
+@use '../../styles/mixins' as mix;
+
+.create-folder-modal {
+  .MuiDialog-paper {
+    border-radius: vars.$border-radius-lg;
+    // box-shadow: vars.$shadow-lg;
+  }
+}
+
+.modal-header {
+  @include mix.flex-between;
+  padding: vars.$spacing-lg;
+  border-bottom: 1px solid vars.$border-color;
+  background-color: vars.$bg-secondary;
+}
+
+.header-content {
+  @include mix.flex-center;
+  gap: vars.$spacing-sm;
+}
+
+.header-icon {
+  color: vars.$primary-color;
+  font-size: 1.5rem;
+}
+
+.header-title {
+  font-weight: 600;
+  color: vars.$text-primary;
+}
+
+.close-button {
+  color: vars.$text-secondary;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+}
+
+.modal-content {
+  padding: vars.$spacing-lg;
+}
+
+.parent-folder-info {
+  background-color: vars.$bg-secondary;
+  border: 1px solid vars.$border-color;
+  border-radius: vars.$border-radius-md;
+  padding: vars.$spacing-sm vars.$spacing-md;
+  margin-bottom: vars.$spacing-md;
+}
+
+.parent-label {
+  color: vars.$text-secondary;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: vars.$spacing-xs;
+}
+
+.parent-name {
+  font-weight: 500;
+  color: vars.$text-primary;
+}
+
+.error-message {
+  background-color: rgba(vars.$error-color, 0.1);
+  border: 1px solid rgba(vars.$error-color, 0.3);
+  border-radius: vars.$border-radius-sm;
+  padding: vars.$spacing-sm;
+  margin-bottom: vars.$spacing-md;
+}
+
+.modal-actions {
+  padding: vars.$spacing-lg;
+  border-top: 1px solid vars.$border-color;
+  gap: vars.$spacing-sm;
+}
+
+.cancel-button {
+  text-transform: none;
+  color: vars.$text-secondary;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+}
+
+.create-button {
+  @include mix.button-hover(vars.$primary-color);
+  text-transform: none;
+  font-weight: 500;
+  border-radius: vars.$border-radius-md;
+}
+
+// Responsive adjustments
+@media (max-width: vars.$breakpoint-sm) {
+  .modal-header,
+  .modal-content,
+  .modal-actions {
+    padding: vars.$spacing-md;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+
+    .cancel-button,
+    .create-button {
+      width: 100%;
+    }
+  }
+}

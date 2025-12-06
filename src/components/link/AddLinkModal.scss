@@ -1,0 +1,135 @@
+@use '../../styles/variables.scss';
+@use '../../styles/mixins.scss';
+
+.add-link-modal {
+  .MuiDialog-paper {
+    border-radius: variables.$border-radius-lg;
+    box-shadow: variables.$shadow-lg;
+    max-height: 90vh;
+  }
+}
+
+.modal-header {
+  @include mixins.flex-between;
+  padding: variables.$spacing-lg;
+  border-bottom: 1px solid variables.$border-color;
+  background-color: variables.$bg-secondary;
+}
+
+.header-content {
+  @include mixins.flex-center;
+  gap: variables.$spacing-sm;
+}
+
+.header-icon {
+  color: variables.$primary-color;
+  font-size: 1.5rem;
+}
+
+.header-title {
+  font-weight: 600;
+  color: variables.$text-primary;
+}
+
+.close-button {
+  color: variables.$text-secondary;
+  
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+}
+
+.modal-content {
+  padding: variables.$spacing-lg;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.folder-info {
+  background-color: variables.$bg-secondary;
+  border: 1px solid variables.$border-color;
+  border-radius: variables.$border-radius-md;
+  padding: variables.$spacing-sm variables.$spacing-md;
+  margin-bottom: variables.$spacing-md;
+}
+
+.folder-label {
+  color: variables.$text-secondary;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: variables.$spacing-xs;
+}
+
+.folder-name {
+  font-weight: 500;
+  color: variables.$text-primary;
+}
+
+.error-alert {
+  margin-bottom: variables.$spacing-md;
+  border-radius: variables.$border-radius-md;
+}
+
+.preview-section {
+  margin: variables.$spacing-md 0;
+}
+
+.preview-title {
+  @include mixins.flex-center;
+  color: variables.$text-secondary;
+  margin-bottom: variables.$spacing-sm;
+  font-weight: 500;
+}
+
+.preview-card {
+  background-color: variables.$bg-secondary;
+  border: 1px solid variables.$border-color;
+  border-radius: variables.$border-radius-md;
+  padding: variables.$spacing-md;
+}
+
+.preview-text {
+  color: variables.$text-secondary;
+  font-style: italic;
+}
+
+.modal-actions {
+  padding: variables.$spacing-lg;
+  border-top: 1px solid variables.$border-color;
+  gap: variables.$spacing-sm;
+}
+
+.cancel-button {
+  text-transform: none;
+  color: variables.$text-secondary;
+  
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+}
+
+.add-button {
+  @include mixins.button-hover(variables.$primary-color);
+  text-transform: none;
+  font-weight: 500;
+  border-radius: variables.$border-radius-md;
+}
+
+// Responsive adjustments
+@media (max-width: variables.$breakpoint-sm) {
+  .modal-header,
+  .modal-content,
+  .modal-actions {
+    padding: variables.$spacing-md;
+  }
+  
+  .modal-actions {
+    flex-direction: column-reverse;
+    
+    .cancel-button,
+    .add-button {
+      width: 100%;
+    }
+  }
+}

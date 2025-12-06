@@ -1,0 +1,59 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.navbar {
+  background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
+  box-shadow: $shadow-md;
+}
+
+.menu-button {
+  margin-right: $spacing-md;
+}
+
+.navbar-title {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.navbar-spacer {
+  flex: 1;
+}
+
+.navbar-user-section {
+  @include flex-center;
+  gap: $spacing-sm;
+}
+
+.user-name {
+  color: white;
+  font-weight: 500;
+  display: none;
+  
+  @include responsive('md') {
+    display: block;
+  }
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-weight: 600;
+}
+
+.menu-icon {
+  margin-right: $spacing-sm;
+  font-size: 20px;
+}
+
+// Responsive adjustments
+@media (max-width: $breakpoint-sm) {
+  .navbar-title {
+    font-size: 1.1rem;
+  }
+  
+  .menu-button {
+    margin-right: $spacing-sm;
+  }
+}

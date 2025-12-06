@@ -1,0 +1,91 @@
+@use '../../styles/variables.scss';
+@use '../../styles/mixins.scss';
+
+.sidebar {
+  width: 280px;
+  background-color: variables.$paper-color;
+  border-right: 1px solid variables.$border-color;
+  box-shadow: variables.$shadow-sm;
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+  z-index: 1000;
+  
+  @include mixins.responsive('md') {
+    position: fixed;
+    top: 64px; // Height of navbar
+    left: 0;
+    bottom: 0;
+    height: calc(100vh - 64px);
+    transform: translateX(-100%);
+    
+    &.open {
+      transform: translateX(0);
+    }
+  }
+  
+  @media (max-width: variables.$breakpoint-sm) {
+    width: 100%;
+    top: 56px; // Smaller navbar height on mobile
+    height: calc(100vh - 56px);
+  }
+}
+
+.sidebar-header {
+  padding: variables.$spacing-lg variables.$spacing-md;
+  border-bottom: 1px solid variables.$border-color;
+  background-color: variables.$bg-secondary;
+}
+
+.sidebar-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: variables.$text-primary;
+  margin-bottom: variables.$spacing-xs;
+}
+
+.sidebar-subtitle {
+  font-size: 0.875rem;
+  color: variables.$text-secondary;
+}
+
+.sidebar-content {
+  padding: variables.$spacing-md;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.search-section {
+  margin-bottom: variables.$spacing-lg;
+}
+
+.folder-section {
+  margin-bottom: variables.$spacing-lg;
+}
+
+.section-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: variables.$text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: variables.$spacing-sm;
+  padding: 0 variables.$spacing-xs;
+}
+
+// Overlay for mobile
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  
+  @include mixins.responsive('md') {
+    &.open {
+      display: block;
+    }
+  }
+}

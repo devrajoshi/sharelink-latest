@@ -1,0 +1,37 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: $background-color;
+}
+
+.layout-container {
+  display: flex;
+  flex: 1;
+  min-height: 0; // Important for flex children
+}
+
+.main-content {
+  flex: 1;
+  padding: $spacing-lg;
+  overflow-y: auto;
+  background-color: $background-color;
+  
+  @include responsive('md') {
+    padding: $spacing-md;
+  }
+}
+
+// Responsive sidebar behavior
+@media (max-width: $breakpoint-md) {
+  .layout-container {
+    flex-direction: column;
+  }
+  
+  .main-content {
+    padding: $spacing-sm;
+  }
+}

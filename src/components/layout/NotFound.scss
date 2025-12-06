@@ -1,0 +1,75 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.not-found-container {
+  min-height: 100vh;
+  @include flex-center;
+  background-color: $background-color;
+  padding: $spacing-lg;
+}
+
+.not-found-content {
+  text-align: center;
+  @include flex-column;
+  @include flex-center;
+  gap: $spacing-lg;
+}
+
+.error-code {
+  font-size: 8rem;
+  font-weight: 700;
+  color: $primary-color;
+  line-height: 1;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  
+  @include responsive('sm') {
+    font-size: 6rem;
+  }
+}
+
+.error-title {
+  font-weight: 600;
+  color: $text-primary;
+  margin-bottom: $spacing-sm;
+}
+
+.error-description {
+  color: $text-secondary;
+  max-width: 500px;
+  margin-bottom: $spacing-lg;
+}
+
+.action-buttons {
+  @include flex-center;
+  gap: $spacing-md;
+  flex-wrap: wrap;
+}
+
+.back-button {
+  @include button-hover($primary-color);
+  text-transform: none;
+  border-radius: $border-radius-md;
+}
+
+.home-button {
+  @include button-hover($primary-color);
+  text-transform: none;
+  border-radius: $border-radius-md;
+}
+
+// Responsive adjustments
+@media (max-width: $breakpoint-sm) {
+  .not-found-container {
+    padding: $spacing-md;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    width: 100%;
+    
+    .back-button,
+    .home-button {
+      width: 100%;
+    }
+  }
+}

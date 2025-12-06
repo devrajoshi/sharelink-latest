@@ -1,0 +1,85 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.login-container {
+  min-height: 100vh;
+  @include flex-center;
+  background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
+  padding: $spacing-lg;
+}
+
+.login-paper {
+  padding: $spacing-xl * 2;
+  border-radius: $border-radius-lg;
+  width: 100%;
+  max-width: 500px;
+  
+  @include responsive('sm') {
+    padding: $spacing-xl;
+    margin: $spacing-md;
+  }
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: $spacing-xl;
+}
+
+.login-title {
+  font-weight: 600;
+  color: $text-primary;
+  margin-bottom: $spacing-sm;
+}
+
+.login-subtitle {
+  color: $text-secondary;
+}
+
+.error-alert {
+  margin-bottom: $spacing-lg;
+  border-radius: $border-radius-md;
+}
+
+.login-form {
+  margin-bottom: $spacing-lg;
+}
+
+.login-button {
+  @include button-hover($primary-color);
+  margin-top: $spacing-lg;
+  padding: $spacing-sm $spacing-md;
+  font-weight: 500;
+  text-transform: none;
+  border-radius: $border-radius-md;
+}
+
+.login-footer {
+  text-align: center;
+  padding-top: $spacing-lg;
+  border-top: 1px solid $border-color;
+}
+
+.register-link {
+  color: $primary-color;
+  text-decoration: none;
+  font-weight: 500;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: $breakpoint-sm) {
+  .login-container {
+    padding: $spacing-sm;
+  }
+  
+  .login-paper {
+    padding: $spacing-lg;
+  }
+  
+  .login-title {
+    font-size: 1.75rem;
+  }
+}

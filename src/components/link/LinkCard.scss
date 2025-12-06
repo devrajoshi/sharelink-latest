@@ -1,0 +1,171 @@
+@use '../../styles/variables.scss';
+@use '../../styles/mixins.scss';
+
+.link-card {
+  @include mixins.card-shadow;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: variables.$shadow-lg;
+  }
+}
+
+.card-content {
+  padding: variables.$spacing-md;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header {
+  @include mixins.flex-between;
+  margin-bottom: variables.$spacing-sm;
+  align-items: flex-start;
+}
+
+.link-info {
+  flex: 1;
+  min-width: 0;
+  margin-right: variables.$spacing-sm;
+}
+
+.link-title {
+  font-weight: 600;
+  color: variables.$text-primary;
+  margin-bottom: variables.$spacing-xs;
+  line-height: 1.3;
+  @include mixins.truncate;
+}
+
+.link-domain {
+  font-size: 0.75rem;
+  color: variables.$text-secondary;
+  @include mixins.truncate;
+}
+
+.card-actions {
+  @include mixins.flex-center;
+  gap: variables.$spacing-xs;
+  flex-shrink: 0;
+}
+
+.bookmark-button {
+  padding: 4px;
+  color: variables.$text-secondary;
+  
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+    color: variables.$primary-color;
+  }
+}
+
+.more-button {
+  padding: 4px;
+  color: variables.$text-secondary;
+  
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+    color: variables.$text-primary;
+  }
+}
+
+.link-description {
+  margin-bottom: variables.$spacing-sm;
+  line-height: 1.4;
+  color: variables.$text-secondary;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tags-container {
+  @include mixins.flex-center;
+  gap: variables.$spacing-xs;
+  margin-bottom: variables.$spacing-md;
+  flex-wrap: wrap;
+}
+
+.tag-chip {
+  font-size: 0.7rem;
+  height: 20px;
+  border-radius: variables.$border-radius-sm;
+  
+  .MuiChip-label {
+    padding: 0 6px;
+    font-size: 0.7rem;
+  }
+  
+  &.more-tags {
+    background-color: rgba(variables.$primary-color, 0.1);
+    color: variables.$primary-color;
+    border-color: rgba(variables.$primary-color, 0.3);
+  }
+}
+
+.card-footer {
+  @include mixins.flex-between;
+  margin-top: auto;
+  align-items: center;
+}
+
+.link-meta {
+  flex: 1;
+}
+
+.created-date {
+  @include mixins.flex-center;
+  gap: variables.$spacing-xs;
+}
+
+.date-icon {
+  font-size: 0.875rem;
+  color: variables.$text-secondary;
+}
+
+.open-button {
+  text-transform: none;
+  font-size: 0.75rem;
+  padding: variables.$spacing-xs variables.$spacing-sm;
+  border-radius: variables.$border-radius-sm;
+  
+  &:hover {
+    background-color: rgba(variables.$primary-color, 0.04);
+    border-color: variables.$primary-color;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: variables.$breakpoint-sm) {
+  .card-content {
+    padding: variables.$spacing-sm;
+  }
+  
+  .link-title {
+    font-size: 0.95rem;
+  }
+  
+  .link-description {
+    font-size: 0.8rem;
+  }
+  
+  .tag-chip {
+    font-size: 0.65rem;
+    height: 18px;
+    
+    .MuiChip-label {
+      padding: 0 4px;
+      font-size: 0.65rem;
+    }
+  }
+  
+  .open-button {
+    font-size: 0.7rem;
+    padding: 4px 8px;
+  }
+}

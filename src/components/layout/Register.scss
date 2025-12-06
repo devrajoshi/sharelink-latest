@@ -1,0 +1,85 @@
+@use '../../styles/variables.scss';
+@use '../../styles/mixins.scss';
+
+.register-container {
+  min-height: 100vh;
+  @include mixins.flex-center;
+  background: linear-gradient(135deg, variables.$secondary-color 0%, variables.$secondary-dark 100%);
+  padding: variables.$spacing-lg;
+}
+
+.register-paper {
+  padding: variables.$spacing-xl * 2;
+  border-radius: variables.$border-radius-lg;
+  width: 100%;
+  max-width: 500px;
+  
+  @include mixins.responsive('sm') {
+    padding: variables.$spacing-xl;
+    margin: variables.$spacing-md;
+  }
+}
+
+.register-header {
+  text-align: center;
+  margin-bottom: variables.$spacing-xl;
+}
+
+.register-title {
+  font-weight: 600;
+  color: variables.$text-primary;
+  margin-bottom: variables.$spacing-sm;
+}
+
+.register-subtitle {
+  color: variables.$text-secondary;
+}
+
+.error-alert {
+  margin-bottom: variables.$spacing-lg;
+  border-radius: variables.$border-radius-md;
+}
+
+.register-form {
+  margin-bottom: variables.$spacing-lg;
+}
+
+.register-button {
+  @include mixins.button-hover(variables.$secondary-color);
+  margin-top: variables.$spacing-lg;
+  padding: variables.$spacing-sm variables.$spacing-md;
+  font-weight: 500;
+  text-transform: none;
+  border-radius: variables.$border-radius-md;
+}
+
+.register-footer {
+  text-align: center;
+  padding-top: variables.$spacing-lg;
+  border-top: 1px solid variables.$border-color;
+}
+
+.login-link {
+  color: variables.$secondary-color;
+  text-decoration: none;
+  font-weight: 500;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: variables.$breakpoint-sm) {
+  .register-container {
+    padding: variables.$spacing-sm;
+  }
+  
+  .register-paper {
+    padding: variables.$spacing-lg;
+  }
+  
+  .register-title {
+    font-size: 1.75rem;
+  }
+}

@@ -1,0 +1,67 @@
+@use 'sass:color';
+@use './variables' as *;
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin responsive($breakpoint) {
+  @if $breakpoint == 'sm' {
+    @media (max-width: $breakpoint-sm) {
+      @content;
+    }
+  } @else if $breakpoint == 'md' {
+    @media (max-width: $breakpoint-md) {
+      @content;
+    }
+  } @else if $breakpoint == 'lg' {
+    @media (max-width: $breakpoint-lg) {
+      @content;
+    }
+  }
+}
+
+@mixin truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@mixin card-shadow {
+  box-shadow: $shadow-md;
+  border-radius: $border-radius-md;
+  transition: box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow: $shadow-lg;
+  }
+}
+
+// Button hover helper that darkens background and applies elevation
+@mixin button-hover($bg-color) {
+  background-color: $bg-color;
+  color: #fff;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.05s ease;
+
+  &:hover {
+    background-color: color.adjust($bg-color, $lightness: -6%);
+    // box-shadow: $shadow-md;
+  }
+
+  &:active {
+    transform: translateY(0.5px);
+  }
+}
